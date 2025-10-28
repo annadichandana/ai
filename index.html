@@ -158,47 +158,7 @@
             max-width: 1280px;
             margin: 0 auto;
         }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-icon {
-            background: linear-gradient(135deg, #dbeafe 0%, #cffafe 100%);
-            width: 56px;
-            height: 56px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            font-size: 28px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-card p {
-            color: #475569;
-        }
-
+            
         .courses {
             padding: 5rem 2rem;
         }
@@ -453,13 +413,14 @@
     <header class="header">
         <div class="header-container">
             <div class="logo">
-                <div class="logo-icon">🧠</div>
+                <div class="logo-icon">
+                    <a href="#">🧠 </a>
+                </div>
                 <div class="logo-text">
                     <h1>AI Center of Excellence</h1>
                     <p>Elite Modern AI Education</p>
                 </div>
             </div>
-            <button class="btn btn-primary">Enroll Now</button>
         </div>
     </header>
 
@@ -474,41 +435,13 @@
                 Join thousands of professionals advancing their careers in artificial intelligence.
             </p>
             <div class="hero-buttons">
-                <button class="btn btn-primary">Browse Courses</button>
-                <button class="btn btn-secondary">Contact us</button>
+                <button class="btn btn-primary" onclick="document.getElementByClass('courses-grid').scrollIntoView({ behavior: 'smooth' })">
+  Browse Courses
+</button>
+
             </div>
         </div>
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🎓</div>
-                    <h3>Graduate Level Education</h3>
-                    <p>Industry-leading curriculum designed by experts</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>Expert Instructors</h3>
-                    <p>Learn from practitioners with real-world experience</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📅</div>
-                    <h3>Flexible Schedule</h3>
-                    <p>Self-paced learning with live sessions and support</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="courses">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Graduate Courses</h2>
-                <p>Choose from our comprehensive selection of advanced AI courses designed for professionals</p>
-            </div>
-
+    </section><br>
             <div class="courses-grid">
                 <div class="course-card">
                     <div class="course-header" style="background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);"></div>
@@ -698,18 +631,7 @@
         </div>
     </section>
 
-    <section class="cta-section">
-        <div class="cta-content">
-            <h2>Ready to Start Your AI Journey?</h2>
-            <p>
-                Join our elite community of AI professionals and transform your career with cutting-edge skills
-            </p>
-            <div class="hero-buttons">
-                <button class="btn btn-white">Enroll Today</button>
-                <button class="btn btn-outline">Contact Us</button>
-            </div>
-        </div>
-    </section>
+    <br><br>
 
     <footer class="footer">
         <div class="container">
@@ -730,16 +652,6 @@
                     <ul>
                         <li><a href="#">About Us</a></li>
                         <li><a href="#">Courses</a></li>
-                        <li><a href="#">Instructors</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li>Email: </li>
-                        <li>Phone: </li>
-                        <li>Location: </li>
                     </ul>
                 </div>
             </div>
