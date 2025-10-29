@@ -579,5 +579,293 @@
     </ul>
 </div>
 </div>
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents & LLM Resources Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .category {
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .category:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .category-header h2 {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .category.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: white;
+        }
+
+        .category.active .category-content {
+            max-height: 2000px;
+        }
+
+        .links-list {
+            padding: 25px;
+        }
+
+        .link-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .link-item:hover {
+            background: #e8ecf1;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .link-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05em;
+            display: block;
+            word-break: break-word;
+        }
+
+        .link-item a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Agents & LLM Resources</h1>
+            <p>Comprehensive reference guide for AI agent development and implementation</p>
+        </div>
+
+        <div class="content">
+            <!-- Academic Courses -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>📚 Academic Courses & Programs <span class="badge">2</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="http://rdi.berkeley.edu/llm-agents/f24" target="_blank">CS294/194-196 Large Language Model Agents | Berkeley</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://cs329a.stanford.edu/" target="_blank">Stanford CS329A | Self-Improving AI Agents</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Patterns & Architecture -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>🏗️ Design Patterns & Architecture <span class="badge">2</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="https://medium.com/mongodb/here-are-7-design-patterns-for-agentic-systems-you-need-to-know-d74a4b5835a5" target="_blank">7 Design Patterns for Agentic Systems You NEED to Know | MongoDB</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://www.speakeasy.com/mcp/using-mcp/ai-agents/architecture-patterns" target="_blank">A practical guide to the architectures of agentic applications | Speakeasy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluation & Testing -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>✅ Evaluation & Testing <span class="badge">2</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="https://langwatch.ai/blog/building-reliable-ai-applications-why-evals-(and-scenarios)-are-the-backbone-of-trustworthy-ai" target="_blank">Building Reliable AI Applications: Why Evals (and Scenarios) Are the backbone of trustworthy AI</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://aakashgupta.medium.com/why-ai-evals-are-the-new-unit-tests-the-quality-assurance-revolution-in-genai-456888217342" target="_blank">Why AI Evals Are the New Unit Tests: The Quality Assurance Revolution in GenAI</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Development -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>💼 Career Development & PM Resources <span class="badge">2</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="https://aakashgupta.medium.com/the-750k-ai-agent-pm-blueprint-from-zero-to-faang-in-18-months-bf4db3d17604" target="_blank">The $750K AI Agent PM Blueprint: From Zero to FAANG in 18 Months</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://aakashgupta.medium.com/why-ai-pms-earn-20-80-more-and-your-complete-roadmap-to-get-there-77c2bcce6c0f" target="_blank">Why AI PMs Earn 20–80% More (And Your Complete Roadmap to Get There)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Resources -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>🔧 Technical Resources & Documentation <span class="badge">2</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="https://huggingface.co/posts/hesamation/792197182072762" target="_blank">Senior Google Engineer's 400-Page Free Book on Documentation</a>
+                        </div>
+                        <div class="link-item">
+                            <a href="https://yia333.medium.com/enabling-agent-to-agent-interactions-through-mcp-3f2a3ea3ab85" target="_blank">Enabling Agent-to-Agent Interactions through MCP</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Papers -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2>📄 Research Papers & Academic Publications <span class="badge">1</span></h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="links-list">
+                        <div class="link-item">
+                            <a href="https://arxiv.org/abs/2504.04736" target="_blank">Synthetic Data Generation & Multi-Step RL for Reasoning & Tool Use [arXiv:2504.04736]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 Click on any category to expand and view resources | Total Resources: 11</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleCategory(header) {
+            const category = header.parentElement;
+            const allCategories = document.querySelectorAll('.category');
+            
+            // Toggle current category
+            category.classList.toggle('active');
+        }
+
+        // Optional: Open first category by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.category').classList.add('active');
+        });
+    </script>
 </body>
 </html>

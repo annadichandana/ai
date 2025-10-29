@@ -863,5 +863,395 @@
 </div>
 </div>
 </div>
+    <title>AI Research Reference Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro p {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .category {
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+
+        .category-header {
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+
+        .category-header h2 {
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-header .icon {
+            margin-right: 15px;
+            font-size: 1.3em;
+        }
+
+        .category-header .arrow {
+            font-size: 1.5em;
+            color: rgb(43, 67, 226);
+            transition: transform 0.3s ease;
+        }
+
+        .category-header .arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #f9f9f9;
+        }
+
+        .category-content.open {
+            max-height: 3000px;
+        }
+
+        .link-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s ease;
+        }
+
+        .link-item:last-child {
+            border-bottom: none;
+        }
+
+        .link-item:hover {
+            background: white;
+        }
+
+        .link-item h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .link-item a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+            transition: color 0.3s ease;
+        }
+
+        .link-item a:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+
+        .link-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .category-header h2 {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Research Reference Library</h1>
+            <p>Comprehensive collection of cutting-edge AI research and developments</p>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Welcome to the AI Research Reference Library!</strong> This curated collection brings together the latest developments in artificial intelligence, organized by topic for easy navigation. Click on any category below to explore related resources, research papers, and industry insights.</p>
+            </div>
+
+            <!-- AI Progress & Industry Trends -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">📊</span>AI Progress & Industry Trends</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>AI Progress in 2025: What's Happened and What's Next</h3>
+                        <a href="https://www.digitalbricks.ai/blog-posts/ai-progress-in-2025-whats-happened-and-whats-next" target="_blank">https://www.digitalbricks.ai/blog-posts/ai-progress-in-2025-whats-happened-and-whats-next</a>
+                        <p>Comprehensive overview of major AI milestones achieved in 2025 and predictions for future developments. Covers breakthrough models, industry adoption patterns, and emerging trends in machine learning and generative AI.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- World Models & Simulation -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🌍</span>World Models & Simulation</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Genie 3: A New Frontier for World Models</h3>
+                        <a href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/" target="_blank">https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/</a>
+                        <p>Google DeepMind's announcement of Genie 3, an advanced world model capable of generating interactive, controllable 3D environments from text or image prompts. Represents significant progress toward AGI through environmental simulation and understanding.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Google Says It's Inching Towards AGI With an Interactive 'World Model'</h3>
+                        <a href="https://observer.com/2025/08/google-agi-interactive-world-model/" target="_blank">https://observer.com/2025/08/google-agi-interactive-world-model/</a>
+                        <p>Analysis of Google's claims about approaching artificial general intelligence through world modeling technology. Discusses the implications and expert reactions to these developments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Large Language Models & Architecture -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🧠</span>Large Language Models & Architecture</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Mixtral of Experts<span class="badge">MoE Architecture</span></h3>
+                        <a href="https://mistral.ai/news/mixtral-of-experts" target="_blank">https://mistral.ai/news/mixtral-of-experts</a>
+                        <p>Mistral AI's introduction of Mixtral, a sparse mixture of experts (MoE) model that achieves competitive performance with significantly reduced computational costs. Explains the architecture and benefits of expert-routing approaches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Agents & Autonomous Systems -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🤖</span>AI Agents & Autonomous Systems</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>LLM Powered Autonomous Agents<span class="badge">Foundational</span></h3>
+                        <a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank">https://lilianweng.github.io/posts/2023-06-23-agent/</a>
+                        <p>Comprehensive technical blog post by Lilian Weng covering the architecture, capabilities, and challenges of LLM-powered autonomous agents. Includes discussions of planning, memory, and tool use in agent systems.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>What is a ReAct Agent?</h3>
+                        <a href="https://www.ibm.com/think/topics/react-agent" target="_blank">https://www.ibm.com/think/topics/react-agent</a>
+                        <p>IBM's explanation of the ReAct (Reasoning and Acting) framework that combines reasoning traces with action execution in LLM agents. Covers how this approach improves agent reliability and interpretability.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Persistent Memory in LLM Agents</h3>
+                        <a href="https://www.emergentmind.com/topics/persistent-memory-for-llm-agents" target="_blank">https://www.emergentmind.com/topics/persistent-memory-for-llm-agents</a>
+                        <p>Exploration of techniques for enabling long-term memory in AI agents, including vector databases, memory consolidation strategies, and retrieval mechanisms that allow agents to learn from past interactions.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>AI Scientists: Autonomous Research Agents</h3>
+                        <a href="https://www.emergentmind.com/topics/ai-scientists" target="_blank">https://www.emergentmind.com/topics/ai-scientists</a>
+                        <p>Discussion of AI systems capable of conducting autonomous research, including hypothesis generation, experiment design, and result analysis. Examines the potential and limitations of automated scientific discovery.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>What is ChatDev?</h3>
+                        <a href="https://www.ibm.com/think/topics/chatdev" target="_blank">https://www.ibm.com/think/topics/chatdev</a>
+                        <p>Overview of ChatDev, a multi-agent framework where different AI agents take on roles like CEO, programmer, and tester to collaboratively develop software applications through natural language communication.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robotics & Embodied AI -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🦾</span>Robotics & Embodied AI</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Robotics and AI: An AI Atlas Report</h3>
+                        <a href="https://www.emerge.haus/blog/robotics-ai" target="_blank">https://www.emerge.haus/blog/robotics-ai</a>
+                        <p>Comprehensive report on the intersection of robotics and artificial intelligence. Covers recent advances in robot learning, manipulation, navigation, and the integration of foundation models into robotic systems.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data & Training Techniques -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">📚</span>Data & Training Techniques</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Synthetic Data: Benefits and Techniques for LLM Fine-Tuning in 2025</h3>
+                        <a href="https://labelyourdata.com/articles/llm-fine-tuning/synthetic-data" target="_blank">https://labelyourdata.com/articles/llm-fine-tuning/synthetic-data</a>
+                        <p>Detailed guide on using synthetic data for fine-tuning large language models. Covers generation techniques, quality control, benefits, and best practices for creating effective synthetic training datasets.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Aligning Large Language Models via Fully Self-Synthetic Data<span class="badge">Research Paper</span></h3>
+                        <a href="https://arxiv.org/html/2510.06652v1" target="_blank">https://arxiv.org/html/2510.06652v1</a>
+                        <p>Academic paper exploring methods for aligning LLMs using entirely synthetic training data generated by the models themselves. Discusses implications for reducing human annotation requirements.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Retrieval-Augmented Generation Elevates Local LLM Quality</h3>
+                        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12223273/" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC12223273/</a>
+                        <p>Research article demonstrating how retrieval-augmented generation (RAG) techniques improve the performance and factual accuracy of locally-deployed language models by incorporating external knowledge sources.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Safety & Governance -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🛡️</span>AI Safety & Governance</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Frontier Safety Frameworks — A Comprehensive Picture<span class="badge">Essential</span></h3>
+                        <a href="https://medium.com/enkrypt-ai/frontier-safety-frameworks-a-comprehensive-picture-e070efb4d0a7" target="_blank">https://medium.com/enkrypt-ai/frontier-safety-frameworks-a-comprehensive-picture-e070efb4d0a7</a>
+                        <p>In-depth analysis of safety frameworks developed by leading AI labs for frontier models. Covers risk assessment, capability evaluations, deployment safeguards, and governance structures.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Claude's Constitution</h3>
+                        <a href="https://www.anthropic.com/news/claudes-constitution" target="_blank">https://www.anthropic.com/news/claudes-constitution</a>
+                        <p>Anthropic's explanation of the constitutional principles governing Claude's behavior. Details the values and guidelines used to train Claude to be helpful, harmless, and honest.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Constitutional AI</h3>
+                        <a href="https://constitutional.ai/" target="_blank">https://constitutional.ai/</a>
+                        <p>Resource hub tracking Anthropic's Constitutional AI methodology, which uses AI feedback based on a set of principles to train safer, more aligned language models without extensive human oversight.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>ASL-3 Deployment Safeguards<span class="badge">Policy Document</span></h3>
+                        <a href="https://www.anthropic.com/asl3-deployment-safeguards" target="_blank">https://www.anthropic.com/asl3-deployment-safeguards</a>
+                        <p>Anthropic's official documentation of AI Safety Level 3 (ASL-3) deployment safeguards. Outlines the security measures, monitoring systems, and operational protocols for deploying advanced AI systems.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>How Safe Is Anthropic's "Safest" Model? We Red Teamed Claude</h3>
+                        <a href="https://splx.ai/blog/red-teaming-claude-sonnet-4-5" target="_blank">https://splx.ai/blog/red-teaming-claude-sonnet-4-5</a>
+                        <p>Independent security assessment through red teaming exercises on Claude Sonnet 4.5. Reports on discovered vulnerabilities, safety performance, and comparison with safety claims.</p>
+                    </div>
+                    <div class="link-item">
+                        <h3>Common Elements of Frontier AI Safety Policies<span class="badge">PDF Report</span></h3>
+                        <a href="https://metr.org/common-elements.pdf" target="_blank">https://metr.org/common-elements.pdf</a>
+                        <p>METR's comparative analysis of safety policies across major AI development organizations. Identifies common best practices and gaps in current frontier AI safety approaches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generative AI Applications -->
+            <div class="category">
+                <div class="category-header" onclick="toggleCategory(this)">
+                    <h2><span class="icon">🎨</span>Generative AI Applications</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="category-content">
+                    <div class="link-item">
+                        <h3>Dream Bigger: Get Started with Generative Fill, Powered by Adobe Firefly</h3>
+                        <a href="https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly" target="_blank">https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly</a>
+                        <p>Adobe's introduction of Generative Fill in Photoshop, powered by their Firefly AI model. Demonstrates practical applications of generative AI in professional creative workflows and image editing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCategory(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow');
+            
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+
+        // Optional: Open first category by default
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstCategory = document.querySelector('.category-header');
+            if (firstCategory) {
+                toggleCategory(firstCategory);
+            }
+        });
+    </script>
+</body>
+</html>
 </body>
 </html>

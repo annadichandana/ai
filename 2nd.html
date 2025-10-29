@@ -895,64 +895,244 @@
         </div>
     </div>
 </div>
-<div class="references-section">
-    <h3 style="margin-bottom:30px;">References</h3>
-    <div class="ref-dropdown">
-        <div class="ref-title">[1][2][7][8][9] Towards Expert-Level Medical Question Answering with Large Language Models</div>
-        <div class="ref-content">
-            <div class="ref-links">
-                <a href="https://arxiv.org/abs/2305.09617#:~:text=leveraging%20a%20combination%20of%20base,pairwise%20comparative%20ranking%20of%201066" target="_blank">[1]</a>
-                <a href="https://arxiv.org/abs/2305.09617#:~:text=produced%20by%20physicians%20on%20eight,performance%20in%20medical%20question%20answering" target="_blank">[2]</a>
-                <a href="https://arxiv.org/abs/2305.09617#:~:text=clinical%20topics%20datasets.%20,the%20efficacy%20of%20these%20models" target="_blank">[7]</a>
-                <a href="https://arxiv.org/abs/2305.09617#:~:text=axes%20relevant%20to%20clinical%20applications,performance%20in%20medical%20question%20answering" target="_blank">[8]</a>
-                <a href="https://arxiv.org/abs/2305.09617#:~:text=,a%20novel%20ensemble%20refinement%20approach" target="_blank">[9]</a>
-                &nbsp; <a href="https://arxiv.org/abs/2305.09617" target="_blank">arXiv abstract</a>
-            </div>
-            <div>
-                Singhal et al. (2023). Large language models fine-tuned and prompted for medical QA. Covers Med-PaLM 2 improvements, extensive human evaluation vs physicians, and performance on MedQA and other benchmarks.
-            </div>
-        </div>
-    </div>
-    <div class="ref-dropdown">
-        <div class="ref-title">[3] Matryoshka Model Learning for Improved Elastic Student Models</div>
-        <div class="ref-content">
-            <div class="ref-links">
-                <a href="https://arxiv.org/html/2505.23337v1#:~:text=distillation%2C%20for%20example%2C%20Quill%C2%A0%28Srinivasan%20et%C2%A0al,not%20only%20learns%20a%20more" target="_blank">[3]</a>
-                &nbsp;<a href="https://arxiv.org/html/2505.23337v1" target="_blank">arXiv HTML</a>
-            </div>
-            <div>
-                A preprint detailing Matryoshka model learning for improved student model elasticity and performance, especially relevant for distillation techniques.
-            </div>
-        </div>
-    </div>
-    <div class="ref-dropdown">
-        <div class="ref-title">[4][5][6] RoentGen: Synthetic Chest X-ray Diffusion Model</div>
-        <div class="ref-content">
-            <div class="ref-links">
-                <a href="https://www.emergentmind.com/topics/roentgen#:~:text=structural%20variability%20across%20synthesized%20samples,in%20reproducing%20certain%20device%20artifacts" target="_blank">[4]</a>
-                <a href="https://www.emergentmind.com/topics/roentgen#:~:text=Evaluation%20of%20RoentGen%20incorporates%20metrics,downstream%20utility%2C%20and%20expert%20assessment" target="_blank">[5]</a>
-                <a href="https://www.emergentmind.com/topics/roentgen#:~:text=increase%20over%20real,in%20reproducing%20certain%20device%20artifacts" target="_blank">[6]</a>
-                &nbsp;<a href="https://www.emergentmind.com/topics/roentgen" target="_blank">Project page</a>
-            </div>
-            <div>
-                RoentGen: a synthetic diffusion model for chest X-rays, enabling data augmentation and evaluation. Includes results on domain shift, expert and downstream assessments, and synthetic sample diversity analyses.
-            </div>
-        </div>
-    </div>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical AI Reference Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<script>
-    // Dropdown logic for reference section
-    document.querySelectorAll('.ref-title').forEach(function(el) {
-        el.addEventListener('click', function() {
-            const parent = el.parentElement;
-            parent.classList.toggle('open');
-            // Close others for clean exclusive open
-            document.querySelectorAll('.ref-dropdown').forEach(function(other) {
-                if (other !== parent) other.classList.remove('open');
-            });
-        });
-    });
-</script>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .reference-group {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+
+        .dropdown-header {
+            padding: 20px 25px;
+            background: #ffffff;
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15em;
+            font-weight: 600;
+            user-select: none;
+            border-bottom: 2px solid #e1e8ed;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-header:hover {
+            background: #f8f9fa;
+        }
+
+        .dropdown-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+            color: #7f8c8d;
+        }
+
+        .dropdown-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fafbfc;
+        }
+
+        .dropdown-content.open {
+            max-height: 2000px;
+        }
+
+        .reference-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e1e8ed;
+            transition: background-color 0.2s ease;
+        }
+
+        .reference-item:last-child {
+            border-bottom: none;
+        }
+
+        .reference-item:hover {
+            background-color: #f0f3f7;
+        }
+
+        .reference-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .reference-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c3e50;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .reference-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+            line-height: 1.4;
+        }
+
+        .reference-link {
+            color: #34495e;
+            text-decoration: none;
+            font-size: 0.92em;
+            word-break: break-all;
+            display: block;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #e1e8ed;
+            transition: all 0.2s ease;
+        }
+
+        .reference-link:hover {
+            border-color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .count-badge {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .topic-icon {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .dropdown-header {
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+
+            .reference-item {
+                padding: 15px 20px;
+            }
+
+            .reference-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Medical AI Reference Library</h1>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🩺</span>Medical Question Answering with LLMs <span class="count-badge">1 ref</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">[2305.09617] Towards Expert-Level Medical Question Answering with Large Language Models</div>
+                    <a href="https://arxiv.org/abs/2305.09617" target="_blank" class="reference-link">
+                        https://arxiv.org/abs/2305.09617
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🧠</span>Model Learning & Optimization <span class="count-badge">1 ref</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">Matryoshka Model Learning for Improved Elastic Student Models</div>
+                    <a href="https://arxiv.org/html/2505.23337v1" target="_blank" class="reference-link">
+                        https://arxiv.org/html/2505.23337v1
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🔬</span>Medical Imaging & Synthetic Data <span class="count-badge">1 ref</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">RoentGen: Synthetic Chest X-ray Diffusion Model</div>
+                    <a href="https://www.emergentmind.com/topics/roentgen" target="_blank" class="reference-link">
+                        https://www.emergentmind.com/topics/roentgen
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleDropdown(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.dropdown-icon');
+            
+            content.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+    </script>
+    
 </body>
 </html>

@@ -841,31 +841,295 @@
                     </div>
                 </div>
             </div>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-            <h2>References (Sample Selection)</h2>
-            <div class="highlight-box">
-                <ul>
-                    <li>Bloomberg AI. <em>"Introducing BloombergGPT, a 50-billion parameter LLM tuned for finance."</em> Bloomberg Press Release, Mar 30, 2023. Describes the motivation and performance of a finance-specific language model.</li>
-                    
-                    <li>Google Cloud Blog. <em>"A responsible path to generative AI in healthcare."</em> Apr 13, 2023. Announces Med-PaLM 2 and its expert-level medical exam performance, discussing safe deployment of medical LLMs.</li>
-                    
-                    <li>OpenAI. <em>"GPT-4 Technical Report."</em> Mar 2023. Notably, GPT-4 achieves top-10% on the bar exam without domain tuning – highlighting general model capabilities in a legal domain context.</li>
-                    
-                    <li>Petrovic, Dan. <em>"Query Intent via Retrieval Augmentation and Multi-stage Distillation (QUILL)."</em> <em>DEJAN AI Blog</em>, Sep 5, 2024. Summarizes a two-stage knowledge distillation pipeline (Professor→Teacher→Student) that preserves performance of a large retrieval-augmented model in a smaller model.</li>
-                    
-                    <li>Amazon Science. <em>"Knowledge distillation with training wheels."</em> (Liu et al., 2025) – proposes a framework where a student model learns when to consult the teacher at inference, via an entropy-based criterion, blending training and test-time assistance to boost performance.</li>
-                    
-                    <li>Stanford Medicine Magazine. <em>"AI steps into the looking glass with synthetic data."</em> Aug 23, 2024. Discusses generative models like RoentGen for creating synthetic medical images and the potential of synthetic data to fill gaps, reduce bias, and protect privacy in healthcare.</li>
-                    
-                    <li>AWS Industries Blog. <em>"How generative AI and data are redefining retail experiences."</em> Oct 22, 2024. Provides examples of generative AI in retail (product content generation, customer service chatbots) and cites statistics on personalization ROI.</li>
-                    
-                    <li>Sinha, Akanksha. <em>"PEFT, LoRA & QLoRA: Smarter, Faster Fine-Tuning for Domain LLMs."</em> Medium, June 9, 2025. Explains fine-tuning for domain specialization and the need for parameter-efficient methods like LoRA to avoid expensive full-model updates.</li>
-                </ul>
-                <p><em>(Additional papers and resources are listed on the course website schedule for each week. Students are expected to read the required papers and are encouraged to explore optional readings for deeper insight.)</em></p>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .reference-group {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+
+        .dropdown-header {
+            padding: 20px 25px;
+            background: #ffffff;
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15em;
+            font-weight: 600;
+            user-select: none;
+            border-bottom: 2px solid #e1e8ed;
+            transition: background-color 0.2s ease;
+        }
+
+        .dropdown-header:hover {
+            background: #f8f9fa;
+        }
+
+        .dropdown-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+            color: #7f8c8d;
+        }
+
+        .dropdown-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fafbfc;
+        }
+
+        .dropdown-content.open {
+            max-height: 2000px;
+        }
+
+        .reference-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #e1e8ed;
+            transition: background-color 0.2s ease;
+        }
+
+        .reference-item:last-child {
+            border-bottom: none;
+        }
+
+        .reference-item:hover {
+            background-color: #f0f3f7;
+        }
+
+        .reference-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .reference-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #2c3e50;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .reference-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+            line-height: 1.4;
+        }
+
+        .reference-link {
+            color: #34495e;
+            text-decoration: none;
+            font-size: 0.92em;
+            word-break: break-all;
+            display: block;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #e1e8ed;
+            transition: all 0.2s ease;
+        }
+
+        .reference-link:hover {
+            border-color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .count-badge {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .topic-icon {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .dropdown-header {
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+
+            .reference-item {
+                padding: 15px 20px;
+            }
+
+            .reference-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Reference Library</h1>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🤖</span>AI & Machine Learning Techniques <span class="count-badge">5 refs</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">Query Intent via Retrieval Augmentation and Model Distillation – DEJAN</div>
+                    <a href="https://dejan.ai/blog/query-intent-via-retrieval-augmentation-and-model-distillation/" target="_blank" class="reference-link">
+                        https://dejan.ai/blog/query-intent-via-retrieval-augmentation-and-model-distillation/
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">PEFT, LoRA & QLoRA: Smarter, Faster Fine-Tuning for Domain LLMs | by Akanksha Sinha | Medium</div>
+                    <a href="https://medium.com/@akankshasinha247/peft-lora-qlora-smarter-faster-fine-tuning-for-domain-llms-3d7b7fdf9671" target="_blank" class="reference-link">
+                        https://medium.com/@akankshasinha247/peft-lora-qlora-smarter-faster-fine-tuning-for-domain-llms-3d7b7fdf9671
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">Knowledge distillation with training wheels - Amazon Science</div>
+                    <a href="https://www.amazon.science/publications/knowledge-distillation-with-training-wheels" target="_blank" class="reference-link">
+                        https://www.amazon.science/publications/knowledge-distillation-with-training-wheels
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">6.7960 Deep Learning, Fall 2024</div>
+                    <a href="https://phillipi.github.io/6.7960/" target="_blank" class="reference-link">
+                        https://phillipi.github.io/6.7960/
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">6.7930/HST.956: Machine Learning for Healthcare</div>
+                    <a href="https://mlhcmit.github.io/" target="_blank" class="reference-link">
+                        https://mlhcmit.github.io/
+                    </a>
+                </div>
             </div>
         </div>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🔬</span>Synthetic Data & AI Innovation <span class="count-badge">1 ref</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">AI steps into the looking glass with synthetic data</div>
+                    <a href="https://stanmed.stanford.edu/generative-ai-synthetic-data-promise/" target="_blank" class="reference-link">
+                        https://stanmed.stanford.edu/generative-ai-synthetic-data-promise/
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🏢</span>Domain-Specific Language Models <span class="count-badge">3 refs</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">Introducing BloombergGPT, Bloomberg's 50-billion parameter large language model, purpose-built from scratch for finance | Press | Bloomberg LP</div>
+                    <a href="https://www.bloomberg.com/company/press/bloomberggpt-50-billion-parameter-llm-tuned-finance/" target="_blank" class="reference-link">
+                        https://www.bloomberg.com/company/press/bloomberggpt-50-billion-parameter-llm-tuned-finance/
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">Sharing Google's Med-PaLM 2 medical large language model, or LLM | Google Cloud Blog</div>
+                    <a href="https://cloud.google.com/blog/topics/healthcare-life-sciences/sharing-google-med-palm-2-medical-large-language-model" target="_blank" class="reference-link">
+                        https://cloud.google.com/blog/topics/healthcare-life-sciences/sharing-google-med-palm-2-medical-large-language-model
+                    </a>
+                </div>
+                <div class="reference-item">
+                    <div class="reference-title">GPT-4 | OpenAI</div>
+                    <a href="https://openai.com/index/gpt-4-research/" target="_blank" class="reference-link">
+                        https://openai.com/index/gpt-4-research/
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="reference-group">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <span><span class="topic-icon">🛍️</span>Industry Applications <span class="count-badge">1 ref</span></span>
+                <span class="dropdown-icon">▼</span>
+            </div>
+            <div class="dropdown-content">
+                <div class="reference-item">
+                    <div class="reference-title">How generative AI and data are redefining retail experiences | AWS for Industries</div>
+                    <a href="https://aws.amazon.com/blogs/industries/how-generative-ai-and-data-are-redefining-retail-experiences/" target="_blank" class="reference-link">
+                        https://aws.amazon.com/blogs/industries/how-generative-ai-and-data-are-redefining-retail-experiences/
+                    </a>
+                </div>
+            </div>
+        </div>
+
     </div>
 
+    <script>
+        function toggleDropdown(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.dropdown-icon');
+            
+            content.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+    </script>
     <script>
         function toggleWeek(element) {
             const content = element.nextElementSibling;
